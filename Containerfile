@@ -3,8 +3,9 @@ FROM quay.io/fedora/fedora-bootc:latest
 RUN dnf -y install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm && \
     dnf -y swap ffmpeg-free ffmpeg --allowerasing && \
     dnf -y install libva-intel-driver libva-utils && \
+    dnf -y install wireguard-tools && \
     dnf -y install gdm gnome-kiosk gnome-kiosk-script-session firefox \
-    mesa-dri-drivers zram-generator-defaults wireguard-tools && dnf clean all && \ 
+    mesa-dri-drivers zram-generator-defaults && dnf clean all && \ 
     rm -rf /run/dnf /run/tuned /var/cache/* /var/lib/dnf && \ 
     find /var/log -type f -delete
 
