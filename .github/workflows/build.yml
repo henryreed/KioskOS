@@ -25,7 +25,7 @@ jobs:
 
       - name: Build and push
         run: |
-          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/kiosk"
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/kioskos"
           TAG="$(date -u +%Y%m%d)-$GITHUB_RUN_NUMBER"
           docker build --pull --no-cache --provenance=false \
             -f Containerfile -t "$IMAGE:latest" -t "$IMAGE:$TAG" .
