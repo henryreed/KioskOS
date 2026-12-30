@@ -1,0 +1,33 @@
+name: Build kiosk image
+
+on:
+  push:
+    branches: [main]
+    paths: [Containerfile, .github/workflows/build.yml]
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, 06:17 UTC
+  workflow_dispatch:        # adds a manual "Run workflow" button
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Log in to GHCR
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+
+      - name: Build and push
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/kiosk"
+          TAG="$(date -u +%Y%m%d)-$GITHUB_RUN_NUMBER"
+          docker build --pull --no-cache --provenance=false \
+            -f Containerfile -t "$IMAGE:latest" -t "$IMAGE:$TAG" .
+          docker push "$IMAGE:$TAG"
+          docker push "$IMAGE:latest"
