@@ -10,14 +10,14 @@ I needed a kiosk-style OS to run Frigate on a Dell Wyse 3030 LT.
 As such, I needed a low memory footprint OS that will always open
 a specified Firefox URL I can set from `config.toml`.
 
-I also needed WireGuard tools (`wg-quick`) and video codecs installed
+I also needed WireGuard tools (`wg-quick`) installed and video codecs 
 for Frigate support.
 
 Given that the Dell Wyse 3030 LT only has ~4GB of eMMC flash,
 I opted to use an external USB flash drive for boot. SecureBoot
 can remain enabled as Fedora images are signed; however, USB boot
 must be set to `Enabled` in the UEFI settings, and the USB device
-must be enabled in the boot order.
+must be enabled in the boot order menu.
 
 # Instructions
 
@@ -63,7 +63,7 @@ append = "kiosk.url=https://google.com/ kiosk.tz=America/Los_Angeles"
 ```
 
 Change the `kiosk.url` to your URL, add your SSH key, 
-change the password, and set the proper timezone
+change the password, and set the proper timezone.
 
 Package it:
 
@@ -87,7 +87,7 @@ sudo dd if=output/image/disk.raw of=/dev/sdX bs=4M oflag=direct conv=fsync statu
 ## Customization
 
 If you do not need WireGuard support, nor proprietary video codecs, change the
-second RUN line in `Containerfile` to:
+first RUN line in `Containerfile` to:
 
 ```
 RUN dnf -y install gdm gnome-kiosk gnome-kiosk-script-session firefox \
