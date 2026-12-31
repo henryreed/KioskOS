@@ -8,16 +8,28 @@ image weekly.
 
 I needed a kiosk-style OS to run Frigate on a Dell Wyse 3030 LT. 
 As such, I needed a low memory footprint OS that will always open
-a specified Firefox URL I can set from `config.toml`.
+a specified Firefox URL I can set from `config.toml`; and one that
+will automatically update without manual intervention.
 
 I also needed WireGuard tools (`wg-quick`) installed and video codecs 
 for Frigate support.
 
 Given that the Dell Wyse 3030 LT only has ~4GB of eMMC flash,
-I opted to use an external USB flash drive for boot. SecureBoot
+I opted to use an external USB flash drive for the OS disk. SecureBoot
 can remain enabled as Fedora images are signed; however, USB boot
 must be set to `Enabled` in the UEFI settings, and the USB device
 must be enabled in the boot order menu.
+
+# Results
+
+With this OS, I am able to view a 1440p stream in real-time on Frigate 
+with ~600MiB memory left over:
+```
+[admin@kiosk1 ~]$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.8Gi       1.2Gi       188Mi       299Mi       826Mi       604Mi
+Swap:          1.8Gi          0B       1.8Gi
+```
 
 # Instructions
 
