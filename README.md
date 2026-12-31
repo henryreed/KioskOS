@@ -6,10 +6,11 @@ image weekly.
 
 # Why
 
-I needed a kiosk-style OS to run Frigate on a Dell Wyse 3030 LT. 
-As such, I needed a low memory footprint OS that will always open
-a specified Firefox URL I can set from `config.toml`; and one that
-will automatically update without manual intervention.
+I needed a kiosk-style OS to view the 
+[Frigate](https://github.com/blakeblackshear/frigate) web UI on a Dell Wyse 
+3030 LT. As such, I needed a low memory footprint OS that will always
+open a specified Firefox URL I can set from `config.toml`; and one 
+that will automatically update without manual intervention.
 
 I also needed WireGuard tools (`wg-quick`) installed and video codecs 
 for Frigate support.
@@ -22,7 +23,7 @@ must be enabled in the boot order menu.
 
 # Results
 
-With this OS, I am able to view a 1440p stream in real-time on Frigate 
+With this OS, I am able to view a 1440p CCTV stream in real-time 
 with ~600MiB memory left over:
 ```
 [admin@kiosk1 ~]$ free -h
