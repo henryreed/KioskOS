@@ -128,6 +128,7 @@ RUN systemctl enable kiosk-timezone.service
 # Fail the build if the session name has changed
 RUN test -f /usr/share/wayland-sessions/gnome-kiosk-script-wayland.desktop
 RUN dconf update && systemctl set-default graphical.target \
+    && systemctl --global mask org.gnome.SettingsDaemon.MediaKeys.service \
     && systemctl enable gdm bootc-fetch-apply-updates.timer \
     && systemctl mask sleep.target suspend.target \
     && bootc container lint --no-truncate --fatal-warnings
